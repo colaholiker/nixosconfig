@@ -20,7 +20,7 @@
     # WireGuard über NetworkManager: strenger rpfilter verwirft sonst Pakete über den Tunnel
     firewall.checkReversePath = "loose";
     hosts = {
-      "92.205.197.255" = [ "vw-ra.de" "www.vw-ra.de" "autohaus-seeger.de" "www.autohaus-seeger.de"];
+      "92.205.197.255" = [ "vw-ra.de" "www.vw-ra.de" "autohaus-seeger.de" "www.autohaus-seeger.de" "fodilus.de" "www.fodilus.de"];
     };
   };
 
