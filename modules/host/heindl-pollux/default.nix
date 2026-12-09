@@ -26,6 +26,32 @@
 
   services.resolved.enable = true;
 
+  # NetBird-Client (Interface wt0, Port 51820/udp wird automatisch geöffnet)
+  # Einmalige Anmeldung nach dem Rebuild: sudo netbird up
+  services.netbird = {
+    enable = true;
+    ui.enable = true;
+    # Daemon läuft weiterhin, verbindet sich aber nicht selbst (DisableAutoConnect = true);
+    # Verbinden/Trennen manuell über Tray-Icon oder netbird up / netbird down
+    clients.default.autoStart = false;
+    # Wird beim Dienststart in /var/lib/netbird/config.json gemergt (Go-url.URL-Struktur)
+    clients.default.config = {
+      ManagementURL = {
+        Scheme = "https";
+        Host = "netbird.casawuschel.com:443";
+      };
+      AdminURL = {
+        Scheme = "https";
+        Host = "netbird.casawuschel.com:443";
+      };
+      # Kein Zugriff aus dem NetBird-Netz auf das lokale Netz (inkl. WireGuard-Heimnetze):
+      # dieser Peer arbeitet nie als Routing-Peer/Exit-Node ...
+      DisableServerRoutes = true;
+      # ... und blockt LAN-Zugriffe zusätzlich, falls doch eine Route zugewiesen wird
+      BlockLANAccess = true;
+    };
+  };
+
   # WireGuard-Verbindungen verwaltet NetworkManager (nmcli connection import type wireguard file wg0.conf)
   environment.systemPackages = [ pkgs.wireguard-tools ];
 
